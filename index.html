@@ -409,6 +409,44 @@
   .icon-gpt { background: var(--primary-light); }
   .icon-cn { background: var(--danger-light); }
 
+  /* 소싱랩 대표 카드 */
+  .lab-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 24px;
+    margin-bottom: 32px;
+    background: linear-gradient(135deg, var(--primary-light), var(--card-bg));
+    border: 1.5px solid var(--primary);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+  }
+  .lab-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .lab-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .lab-icon {
+    width: 56px; height: 56px; flex-shrink: 0;
+    border-radius: var(--radius-sm);
+    background: var(--primary); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+  }
+  .lab-info { flex: 1; min-width: 0; }
+  .lab-info h4 { font-size: 17px; font-weight: 800; color: var(--heading); margin-bottom: 4px; }
+  .lab-info p { font-size: 13px; color: var(--text-muted); }
+  .lab-go {
+    flex-shrink: 0;
+    background: var(--primary); color: #fff;
+    padding: 10px 16px; border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 700; white-space: nowrap;
+  }
+  @media (max-width: 600px) {
+    .lab-card { flex-wrap: wrap; padding: 18px; gap: 14px; }
+    .lab-go { width: 100%; text-align: center; }
+  }
+
   .tool-info h4 { font-size: 15px; font-weight: 700; color: var(--text-strong); margin-bottom: 2px; }
   .tool-info p { font-size: 12px; color: var(--text-muted); }
 
@@ -689,6 +727,17 @@
     </div>
   </div>
 
+  <!-- 소싱랩 -->
+  <div class="section-title"><span class="ico">🔍</span> 돈벌자매 소싱랩</div>
+  <a href="sourcing.html" target="_blank" rel="noopener" class="lab-card">
+    <div class="lab-icon">🔍</div>
+    <div class="lab-info">
+      <h4>상품 발견부터 수익 검증까지</h4>
+      <p>키워드 탐색 · 키워드 조합기 · 오늘의 소싱 미션 · 365일 시즌 캘린더 · 관심 키워드 보관함</p>
+    </div>
+    <span class="lab-go">소싱랩 열기 →</span>
+  </a>
+
   <!-- 도구함 -->
   <div class="section-title"><span class="ico">🧰</span> 돈벌자매 필수 도구함 (원클릭 치트키)</div>
   <div class="toolbar-grid">
@@ -699,10 +748,6 @@
     <a href="ad-report.html" target="_blank" rel="noopener" class="tool-btn">
       <div class="tool-icon icon-gpt">📈</div>
       <div class="tool-info"><h4>광고 보고서 분석</h4><p>광고 보고서 올리면 수익 여부 자동 진단</p></div>
-    </a>
-    <a href="sourcing.html" target="_blank" rel="noopener" class="tool-btn">
-      <div class="tool-icon icon-excel">🔍</div>
-      <div class="tool-info"><h4>대박 소싱 노하우 (SOURCING LAB)</h4><p>키워드 탐색·조합기·소싱 미션·시즌 캘린더</p></div>
     </a>
   </div>
 
