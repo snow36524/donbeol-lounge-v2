@@ -7,6 +7,7 @@
 | `index.html` | 라운지 메인 (STEP 0~6, 도구함) | 입장 비밀번호 `GATE_PASSWORD`, STEP별 비밀번호 `STEP_PASSWORDS` (코드 하단) |
 | `margin.html` | 마진계산기 | 로그인 없음 (`REQUIRE_LOGIN = false`) |
 | `ad-report.html` | 광고 보고서 분석기 | 로그인 없음 (`REQUIRE_LOGIN = false`) |
+| `sourcing.html` | 대박 소싱 노하우 (SOURCING LAB V1.0): 키워드 탐색·조합기·소싱 미션·시즌 캘린더·보관함 | 로그인 없음, 보관함은 브라우저 localStorage |
 
 ## 단계 구성
 | STEP | 내용 |

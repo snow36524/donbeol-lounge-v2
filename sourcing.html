@@ -1,0 +1,209 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>돈벌자매 소싱 랩</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root {
+    /* brand */
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --primary-light: #eef2ff;
+    --accent: #f97316;
+    --accent-light: #fff7ed;
+    --success: #10b981;
+    --success-light: #ecfdf5;
+    --success-text: #065f46;
+    --success-border: #a7f3d0;
+    --danger: #ef4444;
+    --danger-light: #fef2f2;
+    --danger-text: #991b1b;
+    --danger-border: #fecaca;
+    --warning: #eab308;
+
+    /* text */
+    --heading: #0f172a;
+    --text-main: #1f2937;
+    --text-strong: #1e293b;
+    --text-body: #334155;
+    --text-soft: #475569;
+    --text-muted: #6b7280;
+    --text-faint: #94a3b8;
+
+    /* surfaces */
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --surface-alt: #f8fafc;
+    --surface-alt-2: #fafafa;
+    --border: #e5e7eb;
+    --border-soft: #edf2f7;
+    --border-track: #e2e8f0;
+    --border-strong: #cbd5e1;
+
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 20px 45px -10px rgba(15, 23, 42, 0.28);
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --primary: #818cf8;
+      --primary-dark: #6366f1;
+      --primary-light: rgba(99, 102, 241, 0.18);
+      --accent: #fb923c;
+      --accent-light: rgba(249, 115, 22, 0.16);
+      --success: #34d399;
+      --success-light: rgba(16, 185, 129, 0.16);
+      --success-text: #6ee7b7;
+      --success-border: rgba(52, 211, 153, 0.35);
+      --danger: #f87171;
+      --danger-light: rgba(239, 68, 68, 0.16);
+      --danger-text: #fca5a5;
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --warning: #facc15;
+
+      --heading: #f1f5f9;
+      --text-main: #e2e8f0;
+      --text-strong: #e2e8f0;
+      --text-body: #cbd5e1;
+      --text-soft: #b0bccb;
+      --text-muted: #94a3b8;
+      --text-faint: #64748b;
+
+      --bg: #0a0f1c;
+      --card-bg: #121a2c;
+      --surface-alt: #0e1524;
+      --surface-alt-2: #101828;
+      --border: #223049;
+      --border-soft: #1c2740;
+      --border-track: #263450;
+      --border-strong: #33456b;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 45px -10px rgba(0, 0, 0, 0.55);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --primary: #818cf8;
+    --primary-dark: #6366f1;
+    --primary-light: rgba(99, 102, 241, 0.18);
+    --accent: #fb923c;
+    --accent-light: rgba(249, 115, 22, 0.16);
+    --success: #34d399;
+    --success-light: rgba(16, 185, 129, 0.16);
+    --success-text: #6ee7b7;
+    --success-border: rgba(52, 211, 153, 0.35);
+    --danger: #f87171;
+    --danger-light: rgba(239, 68, 68, 0.16);
+    --danger-text: #fca5a5;
+    --danger-border: rgba(248, 113, 113, 0.35);
+    --warning: #facc15;
+
+    --heading: #f1f5f9;
+    --text-main: #e2e8f0;
+    --text-strong: #e2e8f0;
+    --text-body: #cbd5e1;
+    --text-soft: #b0bccb;
+    --text-muted: #94a3b8;
+    --text-faint: #64748b;
+
+    --bg: #0a0f1c;
+    --card-bg: #121a2c;
+    --surface-alt: #0e1524;
+    --surface-alt-2: #101828;
+    --border: #223049;
+    --border-soft: #1c2740;
+    --border-track: #263450;
+    --border-strong: #33456b;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 20px 45px -10px rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
+  }
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-main);font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,"Malgun Gothic","Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:1080px;margin:auto;padding:32px 16px 60px}
+.header{text-align:center;margin-bottom:28px;padding-top:8px}
+.brand-badge{display:inline-flex;align-items:center;gap:6px;background:var(--primary-light);color:var(--primary);padding:6px 14px;border-radius:9999px;font-size:13px;font-weight:700;margin-bottom:16px}
+.header h1{font-size:clamp(24px,5vw,34px);font-weight:800;letter-spacing:-.5px;margin:0 0 10px;color:var(--heading)}
+.header p{font-size:16px;color:var(--text-muted);max-width:600px;margin:0 auto}
+.back{display:inline-block;margin-bottom:18px;font-size:13px;font-weight:700;color:var(--text-muted);text-decoration:none}.back:hover{color:var(--primary)}
+small,.muted{color:var(--text-muted)}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 24px}
+button,select,input{font:inherit}
+button,a.btn{cursor:pointer;border:1px solid var(--border);background:var(--card-bg);color:var(--text-strong);padding:10px 15px;border-radius:var(--radius-sm);font-weight:700;text-decoration:none;display:inline-block;transition:all .2s}
+button:hover,a.btn:hover{border-color:var(--border-strong);background:var(--surface-alt)}
+button:disabled{opacity:.5;cursor:not-allowed}
+nav button{border-radius:9999px;font-size:14px}
+button.active,button.primary,a.btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+button.active:hover,button.primary:hover,a.btn.primary:hover{background:var(--primary-dark)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.panel{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:24px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.grid>.panel{margin-bottom:0}
+.stat{background:var(--primary-light);border-radius:var(--radius-sm);padding:18px}
+.stat strong{display:block;font-size:29px;margin-top:6px;color:var(--primary);font-variant-numeric:tabular-nums}
+h2{margin:0 0 8px;font-size:21px;font-weight:800;color:var(--heading)}
+h3{margin:0 0 8px;font-size:17px;font-weight:700;color:var(--text-strong)}
+p{line-height:1.65;margin:8px 0 16px;color:var(--text-body)}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--text-soft)}
+input,select{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-alt);color:var(--text-main);outline:none}
+input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}.toolbar input{flex:1;min-width:180px}.toolbar select{width:auto;max-width:100%}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border-soft);padding:12px 0}
+.item .word{flex:1;min-width:0;overflow-wrap:anywhere}.item strong{color:var(--text-strong)}.item small{display:block;font-size:12px}
+.item button,.item a{padding:8px 10px;font-size:13px}
+.item button[aria-pressed="true"]{background:var(--accent-light);color:var(--accent);border-color:var(--accent)}
+.tag{display:inline-block;padding:5px 12px;border-radius:9999px;background:var(--primary-light);color:var(--primary);font-size:12px;font-weight:700}
+.big{font-size:30px;font-weight:800;margin:15px 0;color:var(--heading)}
+.note{font-size:12px;color:var(--text-muted);line-height:1.7}
+.hidden{display:none}
+.season{border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;background:var(--card-bg)}
+.season.current{border:2px solid var(--primary);background:var(--primary-light)}
+.season h3{font-size:17px}.season a{font-size:12px;margin:3px;padding:6px 9px}
+.result{background:var(--surface-alt);border:1px solid var(--border-soft);padding:18px;border-radius:var(--radius-md)}
+.empty{padding:28px;text-align:center;color:var(--text-muted)}
+.danger{color:var(--danger-text)}
+footer{padding:20px;text-align:center;font-size:12px;color:var(--text-faint)}
+@media(max-width:600px){main{padding:20px 16px 40px}.panel{padding:18px}.item{flex-wrap:wrap}.item .word{min-width:120px}.grid{grid-template-columns:1fr 1fr}.grid.fields{grid-template-columns:1fr}nav button{padding:8px 12px;font-size:13px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style></head><body><main><a class="back" href="index.html">← 라운지로 돌아가기</a><header class="header"><div class="brand-badge">🔍 대박 소싱 노하우 · SOURCING LAB V1.0</div><h1>상품 발견부터 수익 검증까지</h1><p>키워드 하나로 시작해 고객의 불편함을 찾아내고, 실제 수익성을 검증하세요.</p></header><nav id="nav" aria-label="메뉴"></nav><div id="screen"></div></main><footer>돈벌자매 SOURCING LAB · 키워드는 상품 발굴용 아이디어이며 실시간 검색량·수익성 검증 데이터가 아닙니다.</footer><script>
+const groups={
+'불편함 해결':'방지|보호|고정|틈새|가림|차단|거치|정리|보관|보조|미끄럼방지|밀림방지|흔들림방지|흠집방지|물튐방지|소음방지|오염방지|엉킴방지|떨어짐방지|변형방지|진동방지|기름튐방지|냄새차단|먼지차단|물빠짐|세척|건조|완충|미끄럼|눌림방지',
+'보호·설치':'보호대|보호매트|보호커버|보호필름|보호패드|가리개|차단막|바람막이|방수커버|먼지커버|고정밴드|고정클립|고정패드|고정벨트|고정핀|무타공|흡착식|자석형|걸이형|클램프|지지대|잠금장치|받침대|연결대|거치대',
+'기능 개선':'접이식|회전형|이동식|분리형|확장형|길이조절|높이조절|각도조절|탈부착|대용량|압축|슬림형|일체형|멀티|세트|방수|통풍|방진|내열|이중지퍼|칸막이|슬라이딩|투명|휴대용|경량|충격흡수|미니|와이드|교체형|리필',
+'주방·욕실':'싱크대 정리대|주방 선반|냄비 정리대|냄비뚜껑 거치대|주방 수납함|냉장고 정리함|식기건조대|주방 물막이|주방 걸이|식재료 보관함|욕실 선반|욕실 거치대|욕실 정리함|욕실 발매트|욕실 청소솔|수건걸이|빨래바구니|세탁망|세탁기 선반|샤워기 거치대|양념통 정리|도마 거치대|싱크대 물빠짐|욕실 무타공|주방 물튐방지',
+'생활·수납':'틈새 수납장|틈새 막이|틈새 선반|옷장 정리함|이불 보관함|신발 정리대|가방 정리함|리모컨 거치대|침대 수납함|가구 보호대|침대 고정|소파 틈새|현관 정리|침대 밀림방지|가구 흠집방지|이불 압축|옷장 칸막이|침대 틈새|세탁기 진동방지|세탁 변형방지',
+'자동차·여행':'차량용 정리함|차량용 거치대|차량용 수납함|차량용 틈새|차량용 보호매트|차량용 테이블|차량용 컵홀더|차량용 가리개|차량용 쓰레기통|트렁크 정리함|여행용 파우치|여행용 압축팩|여행용 가방|여행용 정리함|여행용 옷걸이|캐리어 커버|캐리어 보조가방|캐리어 고정벨트|여행용 목베개|여행용 소분용기|자동차 흠집방지|트렁크 고정|여행용 방수|캐리어 고정|여행용 압축',
+'스포츠·아웃도어':'캠핑 수납가방|캠핑 수납함|캠핑 선반|캠핑 걸이|캠핑 식기|캠핑 매트|캠핑 바람막이|등산 파우치|등산 보호대|등산 스패츠|골프 파우치|골프 보스턴백|골프 연습용품|골프 커버|운동 가방|운동 보호대|자전거 거치대|자전거 가방|자전거 커버|운동기구 정리대|캠핑 고정|캠핑 수납|자전거 방수|낚시 수납|등산 방수',
+'반려동물':'강아지 산책가방|강아지 이동가방|강아지 계단|강아지 매트|강아지 울타리|강아지 발세척|강아지 식기|고양이 모래매트|고양이 스크래쳐|반려동물 털제거|강아지 미끄럼방지|고양이 모래방지|반려동물 방수|산책 수납|강아지 보호',
+'사무·취미·전문':'노트북 거치대|태블릿 거치대|모니터 받침대|책상 정리함|책상 수납함|책상 가림막|케이블 정리|멀티탭 정리함|서류 정리함|발받침대|공구 가방|공구 정리함|낚시 가방|낚시 거치대|미술도구 가방|뜨개질 가방|원예용품|화분 받침대|네일 정리함|카메라 가방|공구 수납|뜨개질 정리|책상 거치대|사무실 정리|미술 수납',
+'사용 상황·구매 목적':'출장용|입원용|이사용|자취용|업소용|사무용|단체용|선물세트|답례품|행사용|공방용품|미용실 용품|세차용품|재봉용품|농사용품|작업용품|군인용품|촬영용품|피크닉 용품|차박 용품|전문가용|교체용|보조용|휴대용품|정리용품'};
+const db=Object.entries(groups).flatMap(([cat,s])=>s.split('|').map(word=>({cat,word})));const unique=[...new Map(db.map(x=>[x.word,x])).values()];
+const places='주방|싱크대|욕실|침대|소파|옷장|현관|세탁기|자동차|트렁크|여행용|캐리어|캠핑|등산|골프|자전거|강아지|고양이|책상|낚시|뜨개질|공구|미술|네일|사무실'.split('|');
+const needs='틈새|정리|수납|보호|고정|미끄럼방지|흠집방지|물튐방지|밀림방지|엉킴방지|물빠짐|거치|보관|차단|압축|방수'.split('|');const features='접이식|회전형|확장형|분리형|무타공|대용량|탈부착|길이조절|높이조절|일체형|세트|경량'.split('|');
+const missions=[['주방','물튐방지'],['욕실','물빠짐'],['침대','고정'],['자동차','흠집방지'],['여행용','압축'],['캠핑','수납'],['뜨개질','정리'],['공구','수납'],['낚시','보호'],['자전거','방수'],['책상','틈새'],['강아지','미끄럼방지'],['세탁기','진동방지'],['골프','커버'],['캐리어','고정']];
+const season=[['신학기·이사','책상 정리|옷장 수납|이사 포장'],['봄나들이·캠핑','캠핑 수납|등산 가방|피크닉 용품'],['가정의 달','선물세트|답례품|여행용 파우치'],['여름 준비','방충망 보수|냉방 차단|여름 수납'],['장마 준비','방수커버|우산 보관|습기 제거'],['여름휴가','여행용 압축|방수 파우치|물놀이 가방'],['가을·명절','캠핑 정리|선물 포장|차량용 수납'],['가을 레저','골프 파우치|등산 보호대|자전거 가방'],['겨울 준비','문틈 바람막이|방한 커버|이불 보관'],['연말 행사','선물 포장|장식 보관|파티 정리'],['신년 준비','서류 정리|책상 수납|다이어리 커버'],['설·신학기','명절 수납|여행용 가방|책상 정리']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const url=k=>'https://www.coupang.com/np/search?q='+encodeURIComponent(k);const link=k=>`<a class="btn" href="${url(k)}" target="_blank" rel="noopener noreferrer">쿠팡 검색 ↗</a>`;let saved=[];let storageOK=true;try{const x=JSON.parse(localStorage.getItem('donbeol-sourcing-v1')||'[]');if(Array.isArray(x))saved=x.filter(v=>typeof v==='string')}catch(e){storageOK=false}let page='홈',cat='전체',query='',limit=40,mission=0,combo=['캠핑','정리','접이식'];const screens=['홈','키워드 탐색','조합기','소싱 미션','마진 계산','시즌 캘린더','보관함'];const $=id=>document.getElementById(id);
+function save(k){if(!saved.includes(k))saved.push(k);else saved=saved.filter(x=>x!==k);try{localStorage.setItem('donbeol-sourcing-v1',JSON.stringify(saved))}catch(e){storageOK=false}if(page==='키워드 탐색')drawList();else render()}
+function item(k,c=''){return `<div class="item"><div class="word"><strong>${esc(k)}</strong>${c?`<small>${esc(c)}</small>`:''}</div>${link(k)}<button data-save="${esc(k)}" aria-pressed="${saved.includes(k)}">${saved.includes(k)?'★ 저장됨':'☆ 저장'}</button></div>`}
+function navigate(p){page=p;render();window.scrollTo(0,0)}function nav(){ $('nav').innerHTML=screens.map(p=>`<button data-page="${p}" class="${page===p?'active':''}">${p}${p==='보관함'?' '+saved.length:''}</button>`).join('')}
+function select(id,arr,value){return `<select id="${id}">${arr.map(x=>`<option ${x===value?'selected':''}>${esc(x)}</option>`).join('')}</select>`}
+function drawList(){const list=unique.filter(x=>(cat==='전체'||x.cat===cat)&&x.word.replace(/\s/g,'').includes(query.replace(/\s/g,'')));$('count').textContent=`${list.length}개 키워드`; $('list').innerHTML=list.slice(0,limit).map(x=>item(x.word,x.cat)).join('')||'<div class="empty">검색 결과가 없습니다.</div>';$('more').classList.toggle('hidden',list.length<=limit);nav()}
+function drawCombo(){combo=[$('place').value,$('need').value,$('feature').value];const [a,b,c]=combo;$('comboResults').innerHTML=[`${a} ${b}`,`${a} ${c}`,`${a} ${b} ${c}`,`${b} ${c}`].map(k=>item(k)).join('')}
+function render(){nav();let h='';if(page==='홈'){h=`<section class="panel"><span class="tag">오늘의 소싱 루틴</span><h2 style="margin-top:12px">오늘도 상품을 발견해 보세요.</h2><p>하루 10개 키워드 발굴을 목표로 탐색 → 조합 → 미션 순서로 진행해 보세요.</p><div class="grid"><div class="stat"><small>탐색 가능 키워드</small><strong>${unique.length}개</strong></div><div class="stat"><small>저장한 관심 키워드</small><strong>${saved.length}개</strong></div><div class="stat"><small>하루 발굴 목표</small><strong>10개</strong></div></div></section><div class="grid">${[['키워드 탐색','카테고리별 검색어로 새로운 시장 발견'],['조합기','장소·불편함·개선 기능 조합'],['소싱 미션','오늘의 랜덤 소싱 과제'],['마진 계산','돈벌자매 마진계산기로 순수익·E-ROAS 확인'],['시즌 캘린더','월별 준비 테마와 소싱 키워드'],['보관함','관심 키워드를 저장하고 내보내기']].map(([p,d])=>`<section class="panel"><h3>${p}</h3><p class="muted">${d}</p><button data-page="${p}">시작하기 →</button></section>`).join('')}</div>`}
+if(page==='키워드 탐색'){h=`<section class="panel"><h2>키워드 탐색기</h2><p class="muted">검색창에 입력하거나 쿠팡 검색 결과에서 파생 상품을 발견하세요.</p><div class="toolbar"><input id="query" placeholder="키워드 검색" value="${esc(query)}" aria-label="키워드 검색">${select('category',['전체',...Object.keys(groups)],cat)}</div><small id="count"></small><div id="list"></div><button id="more" style="margin-top:15px">더 보기</button></section>`}
+if(page==='조합기'){h=`<section class="panel"><h2>자동 키워드 조합기</h2><p>장소 또는 대상에 해결 키워드를 붙이고, 필요하면 기능을 추가하세요.</p><div class="grid fields"><div><label for="place">장소·대상</label>${select('place',places,combo[0])}</div><div><label for="need">불편함 해결</label>${select('need',needs,combo[1])}</div><div><label for="feature">차별화 기능</label>${select('feature',features,combo[2])}</div></div><div id="comboResults" style="margin-top:16px"></div><p class="note">조합은 자동 생성된 검색 아이디어입니다. 부자연스러운 조합은 제외하고 검색 결과와 자동완성어를 확인하세요.</p></section>`}
+if(page==='소싱 미션'){const [a,b]=missions[mission];h=`<section class="panel"><span class="tag">TODAY'S SOURCING MISSION</span><h2 style="margin-top:14px">오늘의 소싱 미션</h2><div class="result"><div class="big">${a} + ${b}</div><p>이 키워드에서 파생 상품 후보 10개를 찾아보세요.</p>${item(a+' '+b)}</div><div class="toolbar"><button id="random" class="primary">새 미션 뽑기</button></div><p>① 자동완성 및 검색 결과 탐색 → ② 상품 후보 10개 기록 → ③ 하나를 골라 리뷰·경쟁·마진 검증</p></section>`}
+if(page==='마진 계산'){h=`<section class="panel"><h2>🧮 로켓그로스 마진 계산기</h2><p>마진 검증은 돈벌자매 마진계산기로 진행하세요. 쿠팡 입출고배송비·판매수수료 부가세와 매출 부가세까지 반영해 순수익과 E-ROAS(최대 광고비)를 계산합니다.</p><a class="btn primary" href="margin.html" target="_blank" rel="noopener">마진계산기 열기 ↗</a></section>`}
+if(page==='시즌 캘린더'){h=`<section class="panel"><h2>365일 시즌 소싱 캘린더</h2><p>판매 시기가 아니라 소싱 준비 시기 기준입니다. 생산·수입 리드타임과 실제 명절 날짜를 확인하세요.</p><div class="grid">${season.map(([t,k],i)=>`<div class="season ${i===new Date().getMonth()?'current':''}"><small>${i===new Date().getMonth()?'이번 달 · ':''}${i+1}월 준비</small><h3>${t}</h3>${k.split('|').map(w=>`<a class="btn" href="${url(w)}" target="_blank" rel="noopener noreferrer">${esc(w)} ↗</a>`).join('')}</div>`).join('')}</div></section>`}
+if(page==='보관함'){h=`<section class="panel"><h2>나의 관심 키워드 (${saved.length}개)</h2><p>저장한 키워드를 다시 검색하거나 CSV로 내려받으세요. 현재 브라우저에만 저장되며 다른 기기와 동기화되지 않습니다.</p>${!storageOK?'<p class="danger">브라우저 저장이 제한되어 현재 세션에만 유지됩니다.</p>':''}<button id="export" ${saved.length?'':'disabled'}>CSV 다운로드</button><div>${saved.map(k=>item(k)).join('')||'<div class="empty">키워드 옆 ☆ 저장을 눌러 시작하세요.</div>'}</div></section>`}
+$('screen').innerHTML=h;if(page==='키워드 탐색'){$('query').oninput=e=>{query=e.target.value;limit=40;drawList()};$('category').onchange=e=>{cat=e.target.value;limit=40;drawList()};$('more').onclick=()=>{limit+=40;drawList()};drawList()}if(page==='조합기'){['place','need','feature'].forEach(k=>$(k).onchange=drawCombo);drawCombo()}if(page==='소싱 미션')$('random').onclick=()=>{mission=(mission+1+Math.floor(Math.random()*(missions.length-1)))%missions.length;render()};if(page==='보관함')$('export').onclick=()=>{const csv='\ufeff키워드,쿠팡 검색 URL\r\n'+saved.map(k=>'"'+k.replace(/"/g,'""')+'","'+url(k)+'"').join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='donbeol-keywords.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}}
+document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;if(el.dataset.page)navigate(el.dataset.page);if(el.dataset.save)save(el.dataset.save)});render();
+</script></body></html>
