@@ -178,6 +178,8 @@ body {
   border-bottom: 1px solid #f3f4f6;
 }
 .kw-item:last-child { border-bottom: none; }
+.kw-list { max-height: 560px; overflow-y: auto; padding-right: 6px; }
+.kw-count { font-size: 0.85rem; font-weight: 500; color: #9ca3af; }
 .kw-rank {
   width: 28px; height: 28px;
   border-radius: 50%;
@@ -660,8 +662,8 @@ function render() {
 
   // === 돈 버는 키워드 ===
   if (topRevKw.length) {
-    html += `<div class="kw-section"><h3>🏆 매출이 나는 키워드</h3>`;
-    topRevKw.slice(0, 10).forEach((d, i) => {
+    html += `<div class="kw-section"><h3>🏆 매출이 나는 키워드 <span class="kw-count">${topRevKw.length}개</span></h3><div class="kw-list">`;
+    topRevKw.forEach((d, i) => {
       html += `<div class="kw-item">
         <div class="kw-rank">${i + 1}</div>
         <div class="kw-name" title="${esc(d.keyword)}">${esc(d.keyword)}</div>
@@ -671,13 +673,13 @@ function render() {
         </div>
       </div>`;
     });
-    html += `</div>`;
+    html += `</div></div>`;
   }
 
   // === 수익 키워드 (매출 - 광고비 > 0) ===
   if (profitKw.length) {
-    html += `<div class="kw-section"><h3>✅ 돈 버는 키워드 (순이익 +)</h3>`;
-    profitKw.slice(0, 7).forEach((d, i) => {
+    html += `<div class="kw-section"><h3>✅ 돈 버는 키워드 (순이익 +) <span class="kw-count">${profitKw.length}개</span></h3><div class="kw-list">`;
+    profitKw.forEach((d, i) => {
       html += `<div class="kw-item">
         <div class="kw-rank" style="background:#d1fae5;color:#059669;">${i + 1}</div>
         <div class="kw-name" title="${esc(d.keyword)}">${esc(d.keyword)}</div>
@@ -687,13 +689,13 @@ function render() {
         </div>
       </div>`;
     });
-    html += `</div>`;
+    html += `</div></div>`;
   }
 
   // === 돈 잃는 키워드 ===
   if (lossKw.length) {
-    html += `<div class="kw-section"><h3>🚨 광고비만 쓰고 판매 0건인 키워드</h3>`;
-    lossKw.slice(0, 7).forEach((d, i) => {
+    html += `<div class="kw-section"><h3>🚨 광고비만 쓰고 판매 0건인 키워드 <span class="kw-count">${lossKw.length}개</span></h3><div class="kw-list">`;
+    lossKw.forEach((d, i) => {
       html += `<div class="kw-item">
         <div class="kw-rank" style="background:#fee2e2;color:#dc2626;">${i + 1}</div>
         <div class="kw-name" title="${esc(d.keyword)}">${esc(d.keyword)}</div>
@@ -703,7 +705,7 @@ function render() {
         </div>
       </div>`;
     });
-    html += `</div>`;
+    html += `</div></div>`;
   }
 
   // === 내보내기 ===
