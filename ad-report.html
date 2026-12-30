@@ -334,6 +334,13 @@ body {
   <div class="adjust-bar" id="adjustBar">
     <h4>💰 실제 판매가로 보정하기</h4>
     <div class="adjust-row">
+      <div id="periodWrap" style="flex:1;min-width:140px;display:none;">
+        <label>전환 기준</label>
+        <select id="periodSel" style="width:100%;">
+          <option value="14">14일 (쿠팡 기본)</option>
+          <option value="1">1일</option>
+        </select>
+      </div>
       <div style="flex:1;min-width:140px;">
         <label>보정 방식</label>
         <select id="adjustMethod" style="width:100%;">
@@ -417,11 +424,18 @@ const COLUMN_ALIASES = {
   impressions: ['노출수', '노출', 'impressions', 'impr', '노출 수'],
   clicks: ['클릭수', '클릭', 'clicks', 'click', '클릭 수'],
   cost: ['광고비', '비용', 'cost', 'spend', 'amount spent', '총비용', '광고비용', '소진액'],
-  conversions: ['총 주문수(1일)', '총 주문수(14일)', '전환수', '전환', 'conversions', 'conv', '주문수', '구매'],
-  revenue: ['총 전환매출액(1일)', '총 전환매출액(14일)', '매출', '매출액', 'revenue', 'conversion value', '전환매출액', '전환매출', '주문금액'],
+  conversions: ['총 주문수(14일)', '총 주문수(1일)', '전환수', '전환', 'conversions', 'conv', '주문수', '구매'],
+  revenue: ['총 전환매출액(14일)', '총 전환매출액(1일)', '매출', '매출액', 'revenue', 'conversion value', '전환매출액', '전환매출', '주문금액'],
   ctr: ['클릭률', 'ctr'],
   campaign: ['캠페인명', '캠페인', 'campaign'],
-  adgroup: ['광고그룹', 'ad group', 'adgroup']
+  adgroup: ['광고그룹', 'ad group', 'adgroup'],
+  placement: ['광고 노출 지면', '노출 지면', 'placement']
+};
+
+// 쿠팡 보고서: 전환 기준(1일/14일)별 주문수·매출 컬럼
+const PERIOD_COLS = {
+  '14': { conversions: '총 주문수(14일)', revenue: '총 전환매출액(14일)' },
+  '1': { conversions: '총 주문수(1일)', revenue: '총 전환매출액(1일)' }
 };
 
 let rawData = [], headers = [], columnMap = {}, analysisData = [];
@@ -455,6 +469,7 @@ function handleFile(file) {
       uploadArea.style.display = 'none';
       autoMap();
       if (columnMap.keyword) startAnalysis();
+      else alert('키워드 컬럼을 찾지 못했습니다. 쿠팡/네이버/구글 광고 보고서 원본 파일인지 확인해 주세요.\n\n찾은 컬럼: ' + headers.join(', '));
     } catch (err) { alert('파일 오류: ' + err.message); }
   };
   reader.readAsArrayBuffer(file);
@@ -502,23 +517,43 @@ function getAdjustment() {
   return { mode: 'none' };
 }
 
+function getPeriodCols() {
+  const cols = PERIOD_COLS[document.getElementById('periodSel').value];
+  if (cols && headers.includes(cols.conversions) && headers.includes(cols.revenue)) return cols;
+  return { conversions: columnMap.conversions, revenue: columnMap.revenue };
+}
+
+// 키워드가 없거나 '-'인 행(비검색 영역 등)은 노출 지면 이름으로 묶는다
+function keywordLabel(row) {
+  const kw = String(row[columnMap.keyword] ?? '').trim();
+  if (kw && kw !== '-') return kw;
+  const place = columnMap.placement ? String(row[columnMap.placement] ?? '').trim() : '';
+  return `(${place && place !== '-' ? place : '키워드 없음'})`;
+}
+
 function processData() {
   const adj = getAdjustment();
-  analysisData = rawData.map(row => {
-    const d = {};
-    d.keyword = columnMap.keyword ? String(row[columnMap.keyword] || '').trim() : '';
-    d.impressions = columnMap.impressions ? num(row[columnMap.impressions]) : 0;
-    d.clicks = columnMap.clicks ? num(row[columnMap.clicks]) : 0;
-    d.cost = columnMap.cost ? num(row[columnMap.cost]) : 0;
-    d.conversions = columnMap.conversions ? num(row[columnMap.conversions]) : 0;
-    d.revenueRaw = columnMap.revenue ? num(row[columnMap.revenue]) : 0;
+  const pc = getPeriodCols();
+  // 쿠팡 보고서는 키워드 × 옵션 × 지면별로 행이 나뉘므로 키워드 단위로 합산
+  const byKw = new Map();
+  rawData.forEach(row => {
+    const key = keywordLabel(row);
+    if (!byKw.has(key)) byKw.set(key, { keyword: key, impressions: 0, clicks: 0, cost: 0, conversions: 0, revenueRaw: 0 });
+    const d = byKw.get(key);
+    d.impressions += columnMap.impressions ? num(row[columnMap.impressions]) : 0;
+    d.clicks += columnMap.clicks ? num(row[columnMap.clicks]) : 0;
+    d.cost += columnMap.cost ? num(row[columnMap.cost]) : 0;
+    d.conversions += pc.conversions ? num(row[pc.conversions]) : 0;
+    d.revenueRaw += pc.revenue ? num(row[pc.revenue]) : 0;
+  });
+  analysisData = [...byKw.values()].map(d => {
     if (adj.mode === 'price' && adj.unitPrice > 0) d.revenue = adj.unitPrice * d.conversions;
     else if (adj.mode === 'rate') d.revenue = d.revenueRaw * adj.multiplier;
     else d.revenue = d.revenueRaw;
     d.profit = d.revenue - d.cost;
     d.roas = d.cost > 0 ? (d.revenue / d.cost) * 100 : 0;
     return d;
-  }).filter(d => d.keyword);
+  }).filter(d => d.impressions || d.clicks || d.cost || d.conversions || d.revenueRaw);
 }
 
 // ============ ADJUST ============
@@ -530,6 +565,10 @@ function setupAdjust() {
   };
   sel.addEventListener('change', updateUI);
   updateUI();
+
+  const hasPeriods = Object.values(PERIOD_COLS).every(c => headers.includes(c.conversions) && headers.includes(c.revenue));
+  document.getElementById('periodWrap').style.display = hasPeriods ? 'block' : 'none';
+  document.getElementById('periodSel').addEventListener('change', () => { processData(); render(); });
 
   document.getElementById('adjustPrice').addEventListener('input', () => {
     const p = num(document.getElementById('adjustPrice').value);
@@ -547,6 +586,7 @@ function setupAdjust() {
 
 // ============ RENDER ============
 function fmt(n) { return '₩' + Math.round(n).toLocaleString(); }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
 
 function render() {
   const dash = document.getElementById('dashboard');
@@ -624,7 +664,7 @@ function render() {
     topRevKw.slice(0, 10).forEach((d, i) => {
       html += `<div class="kw-item">
         <div class="kw-rank">${i + 1}</div>
-        <div class="kw-name">${d.keyword}</div>
+        <div class="kw-name" title="${esc(d.keyword)}">${esc(d.keyword)}</div>
         <div class="kw-right">
           <div class="main green">${fmt(d.revenue)}</div>
           <div class="sub">지출 ${fmt(d.cost)} · ${d.conversions}건</div>
@@ -640,7 +680,7 @@ function render() {
     profitKw.slice(0, 7).forEach((d, i) => {
       html += `<div class="kw-item">
         <div class="kw-rank" style="background:#d1fae5;color:#059669;">${i + 1}</div>
-        <div class="kw-name">${d.keyword}</div>
+        <div class="kw-name" title="${esc(d.keyword)}">${esc(d.keyword)}</div>
         <div class="kw-right">
           <div class="main green">+${fmt(d.profit)}</div>
           <div class="sub">매출 ${fmt(d.revenue)} − 지출 ${fmt(d.cost)}</div>
@@ -656,7 +696,7 @@ function render() {
     lossKw.slice(0, 7).forEach((d, i) => {
       html += `<div class="kw-item">
         <div class="kw-rank" style="background:#fee2e2;color:#dc2626;">${i + 1}</div>
-        <div class="kw-name">${d.keyword}</div>
+        <div class="kw-name" title="${esc(d.keyword)}">${esc(d.keyword)}</div>
         <div class="kw-right">
           <div class="main red">${fmt(d.cost)} 낭비</div>
           <div class="sub">클릭 ${d.clicks}회 · 판매 0건</div>
